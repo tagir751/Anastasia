@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Твоя точка роста — Шпаргалка</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --g-blue: #1a73e8;
+    --g-blue-light: #e8f0fe;
+    --g-red: #ea4335;
+    --g-red-light: #fce8e6;
+    --g-yellow: #fbbc04;
+    --g-yellow-light: #fef7e0;
+    --g-green: #34a853;
+    --g-green-light: #e6f4ea;
+    --g-dark: #202124;
+    --g-gray: #5f6368;
+    --g-gray-light: #f1f3f4;
+    --g-white: #ffffff;
+    --g-bg: #f8f9fa;
+    --sidebar-w: 280px;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --shadow-xl: 0 16px 48px rgba(0,0,0,0.15);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-blue) transparent;
+  }
+
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    background: var(--g-bg);
+    color: var(--g-dark);
+    line-height: 1.75;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* === ПРОГРЕСС-БАР ВВЕРХУ === */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--g-blue), var(--g-green));
+    z-index: 9999;
+    transition: width 0.15s linear;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* === САЙДБАР === */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--g-white);
+    border-right: 1px solid #e0e0e0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--g-gray-light);
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-logo .dots {
+    display: flex;
+    gap: 5px;
+  }
+  .sidebar-logo .dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .sidebar-logo .dots span:nth-child(1) { background: var(--g-blue); }
+  .sidebar-logo .dots span:nth-child(2) { background: var(--g-red); }
+  .sidebar-logo .dots span:nth-child(3) { background: var(--g-yellow); }
+  .sidebar-logo .dots span:nth-child(4) { background: var(--g-green); }
+
+  .sidebar-logo span:last-child {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--g-dark);
+    margin-left: 4px;
+  }
+
+  .sidebar-subtitle {
+    font-size: 12px;
+    color: var(--g-gray);
+    font-weight: 400;
+    padding-left: 62px;
+  }
+
+  .sidebar-nav {
+    padding: 12px 0;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    padding: 16px 20px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--g-gray);
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all var(--transition);
+    border-left: 3px solid transparent;
+    color: var(--g-dark);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    position: relative;
+  }
+  .nav-item:hover {
+    background: var(--g-gray-light);
+    border-left-color: var(--g-blue);
+  }
+  .nav-item.active {
+    background: var(--g-blue-light);
+    border-left-color: var(--g-blue);
+    color: var(--g-blue);
+    font-weight: 600;
+  }
+  .nav-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .nav-item .nav-badge {
+    margin-left: auto;
+    background: var(--g-green);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--g-gray-light);
+    flex-shrink: 0;
+  }
+  .sidebar-footer .motivate-quote {
+    font-size: 12px;
+    color: var(--g-gray);
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .sidebar-footer .motivate-quote::before {
+    content: '"';
+    color: var(--g-blue);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 0;
+    vertical-align: -4px;
+    margin-right: 2px;
+  }
+
+  /* === ГАМБУРГЕР === */
+  .hamburger {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1100;
+    width: 44px;
+    height: 44px;
+    background: var(--g-white);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    font-size: 18px;
+    color: var(--g-dark);
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+  }
+  .overlay.show { display: block; }
+
+  /* === ОСНОВНОЙ КОНТЕНТ === */
+  .main {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh;
+    transition: margin-left var(--transition);
+  }
+
+  .content-area {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* === ГЕРОЙ === */
+  .hero {
+    background: linear-gradient(135deg, var(--g-blue) 0%, #4285f4 50%, #669df6 100%);
+    border-radius: var(--radius);
+    padding: 56px 48px;
+    margin-bottom: 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: 80px;
+    width: 160px;
+    height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    opacity: 0.92;
+    max-width: 560px;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-stat {
+    text-align: left;
+  }
+  .hero-stat .num {
+    font-size: 28px;
+    font-weight: 800;
+    display: block;
+    line-height: 1.2;
+  }
+  .hero-stat .label {
+    font-size: 12px;
+    opacity: 0.78;
+    font-weight: 400;
+  }
+
+  /* === СЕКЦИИ === */
+  .section {
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--g-gray-light);
+  }
+  .section-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .section-number.blue { background: var(--g-blue); }
+  .section-number.red { background: var(--g-red); }
+  .section-number.yellow { background: var(--g-yellow); color: var(--g-dark); }
+  .section-number.green { background: var(--g-green); }
+
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .section-intro {
+    font-size: 15.5px;
+    color: var(--g-gray);
+    margin-bottom: 20px;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  /* === КАРТОЧКИ === */
+  .card {
+    background: var(--g-white);
+    border-radius: var(--radius);
+    border: 1px solid #e8eaed;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+  }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #d0d4d8;
+  }
+
+  .card-blue { border-left: 4px solid var(--g-blue); }
+  .card-red { border-left: 4px solid var(--g-red); }
+  .card-yellow { border-left: 4px solid var(--g-yellow); }
+  .card-green { border-left: 4px solid var(--g-green); }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+  .card-icon.blue { background: var(--g-blue-light); color: var(--g-blue); }
+  .card-icon.red { background: var(--g-red-light); color: var(--g-red); }
+  .card-icon.yellow { background: var(--g-yellow-light); color: #e37400; }
+  .card-icon.green { background: var(--g-green-light); color: var(--g-green); }
+
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .card p {
+    color: var(--g-gray);
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+
+  /* === ВЫПАДАЮЩИЕ БЛОКИ === */
+  .accordion {
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid #e8eaed;
+    background: var(--g-white);
+    transition: all var(--transition);
+  }
+  .accordion:hover {
+    border-color: #d0d4d8;
+  }
+  .accordion.open {
+    box-shadow: var(--shadow-md);
+    border-color: var(--g-blue);
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    padding: 18px 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--g-dark);
+    transition: background var(--transition);
+  }
+  .accordion-trigger:hover {
+    background: var(--g-gray-light);
+  }
+  .accordion-trigger .trigger-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .accordion-trigger .trigger-icon.blue { background: var(--g-blue-light); color: var(--g-blue); }
+  .accordion-trigger .trigger-icon.red { background: var(--g-red-light); color: var(--g-red); }
+  .accordion-trigger .trigger-icon.yellow { background: var(--g-yellow-light); color: #e37400; }
+  .accordion-trigger .trigger-icon.green { background: var(--g-green-light); color: var(--g-green); }
+
+  .accordion-trigger .arrow {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--g-gray);
+    transition: transform 0.35s ease;
+    flex-shrink: 0;
+  }
+  .accordion.open .accordion-trigger .arrow {
+    transform: rotate(180deg);
+    color: var(--g-blue);
+  }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .accordion.open .accordion-body {
+    max-height: 3000px;
+  }
+  .accordion-content {
+    padding: 0 20px 20px 70px;
+    color: var(--g-gray);
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+  .accordion-content p { margin-bottom: 12px; }
+  .accordion-content p:last-child { margin-bottom: 0; }
+
+  .accordion-content strong {
+    color: var(--g-dark);
+    font-weight: 600;
+  }
+
+  .accordion-content .highlight-box {
+    background: var(--g-blue-light);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    border-left: 3px solid var(--g-blue);
+    color: var(--g-dark);
+    font-weight: 500;
+  }
+  .accordion-content .highlight-box.red {
+    background: var(--g-red-light);
+    border-left-color: var(--g-red);
+  }
+  .accordion-content .highlight-box.green {
+    background: var(--g-green-light);
+    border-left-color: var(--g-green);
+  }
+  .accordion-content .highlight-box.yellow {
+    background: var(--g-yellow-light);
+    border-left-color: var(--g-yellow);
+  }
+
+  /* === СПИСКИ === */
+  .check-list {
+    list-style: none;
+    margin: 10px 0;
+  }
+  .check-list li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    font-size: 14.5px;
+    color: var(--g-gray);
+    line-height: 1.75;
+  }
+  .check-list li::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-size: 11px;
+    color: var(--g-green);
+  }
+
+  .cross-list {
+    list-style: none;
+    margin: 10px 0;
+  }
+  .cross-list li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    font-size: 14.5px;
+    color: var(--g-gray);
+    line-height: 1.75;
+  }
+  .cross-list li::before {
+    content: '\f00d';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-size: 11px;
+    color: var(--g-red);
+  }
+
+  /* === ТАБЛИЦА === */
+  .comparison-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid #e8eaed;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .comparison-table th {
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .comparison-table th:first-child {
+    background: var(--g-gray-light);
+    color: var(--g-gray);
+    text-align: left;
+  }
+  .comparison-table th:nth-child(2) {
+    background: var(--g-red-light);
+    color: var(--g-red);
+    text-align: center;
+  }
+  .comparison-table th:nth-child(3) {
+    background: var(--g-green-light);
+    color: var(--g-green);
+    text-align: center;
+  }
+  .comparison-table td {
+    padding: 13px 18px;
+    border-top: 1px solid #f0f0f0;
+    color: var(--g-gray);
+  }
+  .comparison-table td:first-child {
+    font-weight: 500;
+    color: var(--g-dark);
+    text-align: left;
+  }
+  .comparison-table td:nth-child(2),
+  .comparison-table td:nth-child(3) {
+    text-align: center;
+  }
+  .comparison-table tr:hover td {
+    background: #fafbfc;
+  }
+
+  /* === ЦИТАТЫ === */
+  .big-quote {
+    background: var(--g-white);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin: 24px 0;
+    border: 1px solid #e8eaed;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+  .big-quote::before {
+    content: '\f10d';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    font-size: 28px;
+    color: var(--g-blue);
+    opacity: 0.2;
+  }
+  .big-quote p {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--g-dark);
+    line-height: 1.7;
+    padding-left: 24px;
+  }
+  .big-quote .quote-author {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--g-gray);
+    font-weight: 400;
+    font-style: italic;
+    padding-left: 24px;
+  }
+
+  /* === ИНФОГРАФИКА: КАНВАС === */
+  .infographic-container {
+    background: var(--g-white);
+    border-radius: var(--radius);
+    border: 1px solid #e8eaed;
+    padding: 28px;
+    margin: 24px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .infographic-container h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: var(--g-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .infographic-container h4 i {
+    color: var(--g-blue);
+  }
+  canvas {
+    width: 100% !important;
+    display: block;
+  }
+
+  /* === СТЕПЫ === */
+  .steps {
+    position: relative;
+    padding-left: 48px;
+    margin: 20px 0;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--g-blue), var(--g-green));
+    border-radius: 2px;
+  }
+  .step-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .step-item:last-child { margin-bottom: 0; }
+  .step-item::before {
+    content: attr(data-step);
+    position: absolute;
+    left: -48px;
+    top: 2px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--g-white);
+    border: 3px solid var(--g-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--g-blue);
+    z-index: 1;
+  }
+  .step-item:last-child::before {
+    border-color: var(--g-green);
+    color: var(--g-green);
+  }
+  .step-item .step-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--g-dark);
+    margin-bottom: 6px;
+  }
+  .step-item .step-text {
+    font-size: 14.5px;
+    color: var(--g-gray);
+    line-height: 1.8;
+  }
+  .step-item .step-text .mini-card {
+    background: var(--g-gray-light);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    border-left: 3px solid var(--g-blue);
+    color: var(--g-dark);
+    font-weight: 500;
+  }
+
+  /* === МОТИВАЦИОННАЯ ПЛАШКА === */
+  .motivation-banner {
+    background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    color: white;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .motivation-banner::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 180px;
+    height: 180px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .motivation-banner h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .motivation-banner p {
+    font-size: 15px;
+    opacity: 0.92;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+  }
+
+  /* === ТЕГИ === */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 3px 4px 3px 0;
+  }
+  .tag.blue { background: var(--g-blue-light); color: var(--g-blue); }
+  .tag.red { background: var(--g-red-light); color: var(--g-red); }
+  .tag.green { background: var(--g-green-light); color: var(--g-green); }
+  .tag.yellow { background: var(--g-yellow-light); color: #e37400; }
+
+  /* === РАЗДЕЛИТЕЛЬ === */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+    margin: 36px 0;
+  }
+
+  /* === РОЛЕВАЯ КАРТА === */
+  .role-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .role-card {
+    background: var(--g-white);
+    border: 1px solid #e8eaed;
+    border-radius: var(--radius-sm);
+    padding: 20px 18px;
+    text-align: center;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .role-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .role-card .role-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 14px;
+  }
+  .role-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .role-card p {
+    font-size: 12.5px;
+    color: var(--g-gray);
+    line-height: 1.65;
+  }
+  .role-card .role-level {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    display: inline-block;
+  }
+
+  /* === ФОРМУЛА === */
+  .formula-box {
+    background: var(--g-dark);
+    color: white;
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin: 24px 0;
+    text-align: center;
+  }
+  .formula-box .formula-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .formula-box .formula-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .formula-box .formula-text .accent {
+    color: var(--g-yellow);
+  }
+
+  /* === РАЗВИЛКА === */
+  .fork {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    margin: 24px 0;
+    align-items: stretch;
+  }
+  .fork-option {
+    background: var(--g-white);
+    border: 1px solid #e8eaed;
+    border-radius: var(--radius-sm);
+    padding: 24px 22px;
+    transition: all var(--transition);
+  }
+  .fork-option:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .fork-option.bad { border-top: 4px solid var(--g-red); }
+  .fork-option.good { border-top: 4px solid var(--g-green); }
+  .fork-option h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .fork-option p {
+    font-size: 13.5px;
+    color: var(--g-gray);
+    line-height: 1.75;
+  }
+  .fork-or {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--g-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* === ФУТЕР-СЕКЦИЯ === */
+  .final-section {
+    background: var(--g-white);
+    border-radius: var(--radius);
+    border: 2px solid var(--g-blue);
+    padding: 40px;
+    margin-top: 48px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+  .final-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    color: var(--g-blue);
+  }
+  .final-section p {
+    font-size: 15.5px;
+    color: var(--g-gray);
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto 20px;
+  }
+
+  /* === АДАПТИВ === */
+  @media (max-width: 1024px) {
+    .sidebar {
+      transform: translateX(-100%);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .hamburger {
+      display: flex;
+    }
+    .main {
+      margin-left: 0;
+    }
+    .content-area {
+      padding: 24px 20px 60px;
+      padding-top: 72px;
+    }
+    .hero {
+      padding: 36px 28px;
+    }
+    .hero h1 {
+      font-size: 28px;
+    }
+    .role-cards {
+      grid-template-columns: 1fr;
+    }
+    .fork {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .fork-or {
+      padding: 8px 0;
+    }
+    .hero-stats {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 24px; }
+    .hero-stats { flex-wrap: wrap; gap: 16px; }
+    .formula-box .formula-text { font-size: 18px; }
+    .accordion-content { padding-left: 20px; }
+  }
+
+  /* === АНИМАЦИЯ ПУЛЬСАЦИИ === */
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  .pulse { animation: pulse-soft 2s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .float { animation: float 3s ease-in-out infinite; }
+
+  /* === ТОСТ === */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--g-dark);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-xl);
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- Прогресс-бар -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Гамбургер -->
+<button class="hamburger" id="hamburger" aria-label="Открыть меню">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Оверлей -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Сайдбар -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="dots"><span></span><span></span><span></span><span></span></div>
+      <span>Точка роста</span>
+    </div>
+    <div class="sidebar-subtitle">Путеводитель по кризису</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Диагностика</div>
+    <a href="#s1" class="nav-item active" data-section="s1">
+      <i class="fas fa-search"></i> Что реально произошло
+    </a>
+    <a href="#s2" class="nav-item" data-section="s2">
+      <i class="fas fa-bolt"></i> Почему так напряжённо
+    </a>
+    <a href="#s3" class="nav-item" data-section="s3">
+      <i class="fas fa-map-pin"></i> Где ты в системе
+    </a>
+    <a href="#s4" class="nav-item" data-section="s4">
+      <i class="fas fa-compass"></i> Почему растерянность
+    </a>
+    <a href="#s5" class="nav-item" data-section="s5">
+      <i class="fas fa-arrows-rotate"></i> Главный сдвиг
+    </a>
+    <a href="#s6" class="nav-item" data-section="s6">
+      <i class="fas fa-user-slash"></i> Почему не включили
+    </a>
+
+    <div class="nav-section-label">Понимание себя</div>
+    <a href="#s7" class="nav-item" data-section="s7">
+      <i class="fas fa-heart-crack"></i> Самооценка и позиция
+    </a>
+    <a href="#s8" class="nav-item" data-section="s8">
+      <i class="fas fa-chart-line"></i> Главная тенденция
+    </a>
+
+    <div class="nav-section-label">Трансформация</div>
+    <a href="#s9" class="nav-item" data-section="s9">
+      <i class="fas fa-gear"></i> От исполнителя к управленцу
+    </a>
+    <a href="#s10" class="nav-item" data-section="s10">
+      <i class="fas fa-fire-extinguisher"></i> Прекратить выгорание
+    </a>
+    <a href="#s11" class="nav-item" data-section="s11">
+      <i class="fas fa-hand-fist"></i> Усилить влияние
+    </a>
+
+    <div class="nav-section-label">Действия</div>
+    <a href="#s12" class="nav-item" data-section="s12">
+      <i class="fas fa-list-check"></i> 5 шагов на неделю
+      <span class="nav-badge">TOP</span>
+    </a>
+    <a href="#s13" class="nav-item" data-section="s13">
+      <i class="fas fa-flag-checkered"></i> Итог и развилка
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="motivate-quote" id="sidebarQuote">Ты не провалилась. Ты упёрлась в потолок следующего уровня.</div>
+  </div>
+</aside>
+
+<!-- Основной контент -->
+<main class="main">
+<div class="content-area">
+
+  <!-- ГЕРОЙ -->
+  <div class="hero" id="top">
+    <div class="hero-badge">
+      <i class="fas fa-star"></i> Персональный путеводитель
+    </div>
+    <h1>Ты не в хаосе.<br>Ты внутри перехода.</h1>
+    <p>Смотри, если убрать эмоции и разложить это как систему, у тебя происходит очень чёткая и типичная управленческая трансформация. И это нормально. Давай разберём по полочкам — без иллюзий, но с опорой.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num" id="statSections">0</span>
+        <span class="label">Разделов анализа</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" id="statSteps">0</span>
+        <span class="label">Конкретных шагов</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" id="statInsights">0</span>
+        <span class="label">Ключевых инсайтов</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 1 -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-number blue">1</div>
+      <h2>Что реально произошло (без иллюзий)</h2>
+    </div>
+    <p class="section-intro">У вас был коллектив в определённом режиме. И вдруг директор внесла кардинальные изменения. Давай честно посмотрим, что именно изменилось.</p>
+
+    <div style="display:grid; grid-template-columns: 1fr auto 1fr; gap: 16px; margin-bottom: 20px; align-items: start;">
+      <div class="card card-red">
+        <div class="card-icon red"><i class="fas fa-people-group"></i></div>
+        <h3>Было: «семейная тусовка»</h3>
+        <ul class="cross-list">
+          <li>Каждый сам по себе</li>
+          <li>Ответственность размазана</li>
+          <li>Сильные тянут, слабые сливаются</li>
+          <li>Ты — как «тащащий центр»</li>
+        </ul>
+      </div>
+      <div style="display:flex; align-items:center; padding-top: 40px;">
+        <i class="fas fa-arrow-right" style="font-size: 24px; color: var(--g-blue);"></i>
+      </div>
+      <div class="card card-green">
+        <div class="card-icon green"><i class="fas fa-sitemap"></i></div>
+        <h3>Стало: управляемая система</h3>
+        <ul class="check-list">
+          <li>Жёсткая иерархия</li>
+          <li>Закреплённая ответственность</li>
+          <li>Включённый контроль</li>
+          <li>Убрана «размытость ролей»</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box yellow" style="background: var(--g-yellow-light); border-left: 3px solid var(--g-yellow); border-radius: var(--radius-sm); padding: 16px 20px; font-size: 14.5px; color: var(--g-dark); font-weight: 500;">
+      <i class="fas fa-triangle-exclamation" style="color: #e37400; margin-right: 6px;"></i>
+      Это переход из «семейной тусовки» в управляемую систему. И это ВСЕГДА больно. Это не признак того, что что-то пошло не так — это признак того, что что-то пошло по-новому.
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 2 -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-number red">2</div>
+      <h2>Почему стало так напряжённо</h2>
+    </div>
+    <p class="section-intro">Потому что одновременно произошло 3 удара. Ни один из них по отдельности не был бы разрушительным, но вместе они создали эффект идеального шторма.</p>
+
+    <div class="accordion open" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon red"><i class="fas fa-lock-open"></i></div>
+        <span>Удар 1: Людей лишили привычной свободы</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Раньше можно было: уйти когда хочешь, не делать до конца, работать «как-нибудь». Теперь: за всё спрашивают, нельзя слиться, нужно включаться.</p>
+          <div class="highlight-box red">
+            <strong>Естественная реакция</strong> на потерю свободы — злость, мат, напряжение. Это не люди стали хуже. Это система стала жестче, и люди реагируют так, как реагируют все живые организмы на сужение пространства.
+          </div>
+          <p>И важно понимать: это_reaction на изменение, а не показатель того, что изменение неправильное. Просто этап перехода всегда неприятный.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon yellow"><i class="fas fa-puzzle-piece"></i></div>
+        <span>Удар 2: Нет ещё нормальной системы</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Есть только давление сверху, но нет чётких регламентов, заранее продуманного расписания, распределённых процессов.</p>
+          <div class="highlight-box yellow">
+            Хаос + контроль = стресс × 2. Контроль без системы — это не управление, а давление. И именно это ты сейчас ощущаешь на себе.
+          </div>
+          <p>Люди не понимают правил игры. Директор требует результата, но не дала инструментов. Это создаёт вакуум, который ты пытаешься заполнить собой.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon blue"><i class="fas fa-rocket"></i></div>
+        <span>Удар 3: Переход на другой уровень нагрузки</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Это уже не «уроки» — это проектная неделя, интенсив, продукт. А под это команда не обучена работать. Никого не научили работать в новом формате.</p>
+          <div class="highlight-box green">
+            Это как если бы футбольную команду внезапно перевели в регби. Они всё ещё бегают, но правила другие, а им никто не объяснил.
+          </div>
+          <p>И ты оказалась в роли того, кто и бегает, и пытается объяснить правила, и судит, и лечит травмы. Одновременно. Вот почему так тяжело.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="infographic-container">
+      <h4><i class="fas fa-chart-bar"></i> Три удара одновременно — визуализация стресса</h4>
+      <canvas id="stressChart" height="220"></canvas>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 3 -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-number yellow">3</div>
+      <h2>Где ты в этой системе</h2>
+    </div>
+    <p class="section-intro">Вот самое важное. Ты одновременно играешь 3 роли — и они конфликтуют между собой. Это как пытаться играть на трёх инструментах в одном оркестре.</p>
+
+    <div class="role-cards">
+      <div class="role-card">
+        <div class="role-icon" style="background: var(--g-green-light); color: var(--g-green);"><i class="fas fa-chalkboard-user"></i></div>
+        <h4>Учитель (предметник)</h4>
+        <p>Ведёшь уроки, работаешь с детьми, в ресурсе, на подъёме</p>
+        <div class="role-level" style="background: var(--g-green-light); color: var(--g-green);">ОЧЕНЬ ХОРОШО</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background: var(--g-red-light); color: var(--g-red);"><i class="fas fa-clipboard-list"></i></div>
+        <h4>Завуч (управление)</h4>
+        <p>Процессы, регламенты, координация, доведение до результата</p>
+        <div class="role-level" style="background: var(--g-red-light); color: var(--g-red);">ПРОВАЛЫ</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background: var(--g-blue-light); color: var(--g-blue);"><i class="fas fa-shield-heart"></i></div>
+        <h4>Неформальный лидер</h4>
+        <p>Спасаешь детей, поддерживаешь педагогов, закрываешь дыры</p>
+        <div class="role-level" style="background: var(--g-blue-light); color: var(--g-blue);">САМАЯ СИЛЬНАЯ</div>
+      </div>
+    </div>
+
+    <div class="infographic-container">
+      <h4><i class="fas fa-radar"></i> Распределение твоих сил по ролям</h4>
+      <canvas id="roleChart" height="260"></canvas>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 4 -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-number blue">4</div>
+      <h2>Почему ты в растерянности</h2>
+    </div>
+    <p class="section-intro">Потому что есть фундаментальный разрыв между тем, как система тебя видит, и тем, как ты себя ведёшь.</p>
+
+    <div class="fork">
+      <div class="fork-option bad">
+        <h4><i class="fas fa-eye" style="color: var(--g-blue); margin-right: 6px;"></i>Система видит в тебе</h4>
+        <p>Управленца. Человека, который может выстроить процессы, распределить ответственность, держать структуру. Директор уже переложила на тебя часть управленческой нагрузки — значит, она верит, что ты можешь.</p>
+      </div>
+      <div class="fork-or">VS</div>
+      <div class="fork-option bad">
+        <h4><i class="fas fa-person-running" style="color: var(--g-red); margin-right: 6px;"></i>Ты действуешь как</h4>
+        <p>Герой-исполнитель. Тот, кто делает руками, спасает, подхватывает, закрывает дыры. Не архитектор, а рабочий на стройке. Не дирижёр, а тот, кто тащит контрабас.</p>
+      </div>
+    </div>
+
+    <div class="big-quote">
+      <p>«Я вроде много делаю, но как будто не то»</p>
+      <div class="quote-author">— и это правда. Потому что ты делаешь много, но не на том уровне.</div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 5 -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-number green">5</div>
+      <h2>Главный сдвиг, который нужно понять</h2>
+    </div>
+    <p class="section-intro">Это самый важный раздел всей шпаргалки. Если ты поймёшь только одну вещь — пусть будет эта.</p>
+
+    <div class="formula-box">
+      <div class="formula-label">Ключевая формула</div>
+      <div class="formula-text">
+        Ты больше не «тот, кто делает».<br>
+        Ты — <span class="accent">тот, кто делает так, чтобы делали другие</span>.
+      </div>
+    </div>
+
+    <div class="card card-red" style="margin-top: 20px;">
+      <h3><i class="fas fa-xmark" style="color: var(--g-red); margin-right: 8px;"></i>Сейчас ты продолжаешь:</h3>
+      <ul class="cross-list">
+        <li>Спасать тех, кто не справляется</li>
+        <li>Подхватывать чужие задачи</li>
+        <li>Доделывать за другими</li>
+        <li>Быть точкой последней надежды</li>
+      </ul>
+    </div>
+
+    <div class="card card-green">
+      <h3><i class="fas fa-check" style="color: var(--g-green); margin-right: 8px;"></i>Из-за этого получается парадокс:</h3>
+      <ul class="check-list">
+        <li>Система держится на тебе — но ты не управляешь системой</li>
+        <li>Чем больше ты делаешь — тем слабее становится команда</li>
+        <li>Тем больше тебе приходится делать</li>
+        <li>Это замкнутый круг выгорания</li>
+      </ul>
+    </div>
+
+    <div class="motivation-banner">
+      <h3>Раньше ты = двигатель. Теперь ты = архитектор.</h3>
+      <p>Двигатель можно заменить. Архитектора — нет. Твоя ценность не в том, сколько ты тащишь, а в том, какую систему ты выстраиваешь. Это переход, который делает из сильного исполнителя — сильного лидера.</p>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 6 -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <div class="section-number red">6</div>
+      <h2>Почему тебя не включили в распределение задач</h2>
+    </div>
+    <p class="section-intro">Это очень показательный момент. И варианты не взаимоисключают друг друга.</p>
+
+    <div class="accordion open" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon red"><i class="fas fa-mask"></i></div>
+        <span>Вариант 1: Директор сознательно убрала тебя</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Чтобы не мешала её управлению. Не перехватывала процесс. Не «смягчала» давление. Ты слишком сильный неформальный лидер — и для директора это одновременно ресурс и угроза.</p>
+          <div class="highlight-box red">
+            <strong>Сильный неформальный лидер</strong> в момент формализации системы — это всегда сложный элемент. Ты могла бы «размазать» решение, смягчить то, что директор хочет сделать жёстко. Поэтому тебя отстранили.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon yellow"><i class="fas fa-question"></i></div>
+        <span>Вариант 2: У тебя размытая роль</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Ты и завуч, и учитель, и «палочка-выручалочка». Тебя сложно встроить в чёткую систему, потому что непонятно, в какую ячейку тебя ставить.</p>
+          <div class="highlight-box yellow">
+            Если ты сама не обозначишь свою зону ответственности — её назначат за тебя. Или не назначат вообще. И то, и другое — плохо.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon blue"><i class="fas fa-infinity"></i></div>
+        <span>Вариант 3: Тебя воспринимают как «самодостаточную»</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Типа: «она и так всё сделает». И это ловушка сильных людей. Чем больше ты демонстрируешь автономность и способность закрывать любые дыры, тем меньше тебя воспринимают как человека, которому нужна поддержка и включение.</p>
+          <div class="highlight-box">
+            <strong>Ловушка сильных:</strong> когда ты всё можешь — от тебя ждут, что ты всё будешь. И никто не спрашивает, хочешь ли ты. Это нужно ломать.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 7 -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <div class="section-number yellow">7</div>
+      <h2>Самооценка и реальная позиция</h2>
+    </div>
+    <p class="section-intro">Почему просела самооценка — и как на самом деле обстоят дела.</p>
+
+    <div class="accordion open" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon yellow"><i class="fas fa-arrow-down-short-wide"></i></div>
+        <span>Почему просела самооценка</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Не потому что ты плохо работаешь. А потому что ты впервые увидела разрыв между «я хорошо делаю» и «я умею выстраивать систему». И это реально разные уровни.</p>
+          <p>Тебе кажется, что ты regressed — откатилась назад. На самом деле ты впервые увидела горизонт, который раньше был за туманом. Это не падение — это расширение поля зрения.</p>
+          <div class="highlight-box green">
+            <strong>Ты не «плохо справилась».</strong> Ты упёрлась в следующий уровень. И это нормально, что хаос, сомнения, стыд, ощущение «я не тяну».
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon green"><i class="fas fa-bullseye"></i></div>
+        <span>Твоя реальная позиция (честно и без сглаживания)</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Ты сейчас:</p>
+          <ul class="check-list">
+            <li><strong>Очень сильный педагог</strong> — это факт, это подтверждено</li>
+            <li><strong>Очень сильный оперативный лидер</strong> — ты решаешь проблемы в моменте лучше всех</li>
+            <li><strong>Слабый системный управленец (пока)</strong> — и ты это сама видишь, а значит, уже растёшь</li>
+          </ul>
+          <div class="highlight-box">
+            Но потенциал у тебя именно туда — в системное управление. И ты это чувствуешь. Поэтому и ломает — потому что потенциал уже включился, а инструменты ещё нет.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="infographic-container">
+      <h4><i class="fas fa-spider"></i> Твоя карта компетенций</h4>
+      <canvas id="competenceChart" height="280"></canvas>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 8 -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <div class="section-number green">8</div>
+      <h2>Главная тенденция и почему тянет-ломает</h2>
+    </div>
+    <p class="section-intro">Вот ключевое: школа переходит из хаоса в систему. Директор усиливает управление. Будет больше давления, структуры и требований.</p>
+
+    <div class="accordion open" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon blue"><i class="fas fa-magnifying-glass-chart"></i></div>
+        <span>Что происходит в макро-масштабе</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Школа растёт. Система усложняется. То, что работало в формате «маленькая тусовка», перестаёт работать когда масштаб увеличивается. Директор это чувствует и пытается формализовать.</p>
+          <p>И дальше будет выбор: либо ты остаёшься «супер-исполнителем» — и тогда тебя будут всё больше грузить как универсального солдата. Либо становишься реальным управленцем — и тогда ты начинаешь определять правила игры.</p>
+          <div class="highlight-box">
+            Первый путь ведёт к выгоранию. Второй — к росту. Третьего нет.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon red"><i class="fas fa-link-slash"></i></div>
+        <span>Почему тянет и одновременно ломает</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Потому что ты чувствуешь масштаб, видишь, как можно лучше, уже влияешь. НО — не хватает инструментов системного управления. Ты как человек, который видит вершину горы, но у него пока нет снаряжения.</p>
+          <p>Тянет — потому что потенциал настоящий. Ломает — потому что разрыв между тем, куда ты тянетесь, и тем, что у тебя есть в инструментах, создаёт напряжение. Это конструктивное напряжение. Его нужно не гасить, а использовать.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-quote">
+      <p>Система выросла. Ты выросла как исполнитель. Но ещё не выросла как управленец. И сейчас тебя туда затягивает.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- СЕКЦИЯ 9 -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <div class="section-number blue">9</div>
+      <h2>От исполнителя к управленцу: смена логики</h2>
+    </div>
+    <p class="section-intro">Сейчас ты уже не в стадии «учусь организовывать». Ты в более сложной точке: ты уже реально управляешь процессами, но делаешь это через личное участие и перегруз. Вопрос не «как стать сильнее», а «как перестать быть узким горлом системы».</p>
+
+    <div class="accordion open" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon red"><i class="fas fa-circle-radiation"></i></div>
+        <span>Главная ошибка режима «я тащу всё»</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>У тебя работает скрытая модель: «если я не включусь — не будет результата». И отсюда автоматически: ты подхватываешь чужие задачи, становишься точкой принятия решений, последней инстанцией, закрываешь дырки системы собой.</p>
+          <p>Проблема не в нагрузке. Проблема в другом:</p>
+          <div class="highlight-box red">
+            <strong>Система начинает учиться не работать без тебя.</strong> Чем больше ты делаешь — тем слабее становится команда. Тем больше тебе приходится делать. Это замкнутый круг выгорания.
+          </div>
+          <p>Ты не слабая. Ты слишком сильная — и это парадоксально создаёт слабость системы. Потому что система опирается на тебя, а не на себя.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon green"><i class="fas fa-table-columns"></i></div>
+        <span>Что значит «управлять системой» на практике</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Это не «меньше работать». Это смена типа работы. Разница огромная:</p>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Ситуация</th>
+                <th>Режим исполнителя</th>
+                <th>Режим управления</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Задача</td><td>Сделать самой</td><td>Назначить того, кто делает</td></tr>
+              <tr><td>Проблема</td><td>Спасать ситуацию</td><td>Предотвращать повтор</td></tr>
+              <tr><td>Хаос</td><td>Включаться в него</td><td>Убирать причину хаоса</td></tr>
+              <tr><td>Присутствие</td><td>Быть везде</td><td>Быть над системой</td></tr>
+              <tr><td>Результат</td><td>Зависит от тебя</td><td>Зависит от системы</td></tr>
+            </tbody>
+          </table>
+          <p>Заметь: управленец не исчезает. Он просто работает на другом уровне. Не на уровне рук, а на уровне архитектуры.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon blue"><i class="fas fa-door-open"></i></div>
+        <span>Точка перехода (самая важная часть)</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Переход начинается не с того, что ты «перестаёшь делать». Он начинается с другого:</p>
+          <div class="highlight-box">
+            <strong>Ты перестаёшь быть решением проблем других людей.</strong>
+          </div>
+          <p>Это означает: если кто-то не успел — это не ты закрываешь. Если кто-то не понял — это не ты объясняешь 5 раз. Если кто-то не организовал — это не ты спасатель.</p>
+          <p><strong>Твоя новая роль:</strong> не решать, а возвращать ответственность. Не делать за, а требовать от. Не закрывать дыру, а заставить систему закрыть её самой.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon yellow"><i class="fas fa-shoe-prints"></i></div>
+        <span>Как выглядит реальный переход (по шагам)</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="steps">
+            <div class="step-item" data-step="1">
+              <div class="step-title">Перестать быть «точкой последней надежды»</div>
+              <div class="step-text">Любая фраза типа «ну Настя сейчас разрулит» — должна начать ломаться. Ты сознательно не берёшь эту роль. Пусть сначала будет неловко — это нормально.</div>
+            </div>
+            <div class="step-item" data-step="2">
+              <div class="step-title">Ввести правило: «не делаю то, что не назначено»</div>
+              <div class="step-text">
+                Если нет ответственного — ты не берёшь это автоматически. Ты возвращаешь вопрос группе.
+                <div class="mini-card">Фраза нового уровня: «Кто отвечает за это и когда будет готово?»</div>
+              </div>
+            </div>
+            <div class="step-item" data-step="3">
+              <div class="step-title">Убрать дублирование себя</div>
+              <div class="step-text">Сейчас: ты назначила → проверила → доделала → переделала. Это убивает систему. Нужно: один владелец задачи, одна точка ответственности, один результат.</div>
+            </div>
+            <div class="step-item" data-step="4">
+              <div class="step-title">Перестать спасать «в моменте»</div>
+              <div class="step-text">
+                Самое сложное. Когда горит — рука автоматически идёт «сделать самой». Новая реакция: «фиксирую проблему → возвращаю ответственность → не вхожу в выполнение».
+                <div class="mini-card" style="border-left-color: var(--g-red);">Да, сначала будет хуже. Потом система начнёт учиться.</div>
+              </div>
+            </div>
+            <div class="step-item" data-step="5">
+              <div class="step-title">Внедрить внешний контур управления</div>
+              <div class="step-text">У тебя сейчас всё в голове и в реакции. Нужно вынести наружу: кто за что отвечает, что должно быть готово, к какому времени, как выглядит результат. Без этого ты всегда будешь «оперативным спасателем».</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="infographic-container">
+      <h4><i class="fas fa-chart-pie"></i> Как меняется распределение твоего времени</h4>
+      <canvas id="timeChart" height="260"></canvas>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 10 -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <div class="section-number red">10</div>
+      <h2>Как перестать выгорать (по механике)</h2>
+    </div>
+    <p class="section-intro">Ты выгораешь не потому что много работаешь. Ты выгораешь потому что делаешь работу не своего уровня и берёшь на себя чужую ответственность. Не отдыхом это лечится.</p>
+
+    <div class="accordion open" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon red"><i class="fas fa-user-injured"></i></div>
+        <span>Почему выгорание (точно по механике)</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Ты одновременно в 3 ролях: исполнитель, контролёр, спасатель системы. Это физически несовместимо долго. Это как три программы, открытые на одном компьютере — рано или поздно система зависнет.</p>
+          <div class="highlight-box red">
+            <strong>Формула выгорания:</strong> не объём работы, а конфликт ролей. Когда ты одновременно делаешь, контролируешь и спасаешь — ты не живёшь, ты выживаешь.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon green"><i class="fas fa-heart-pulse"></i></div>
+        <span>4 реальных способа (не «попей ромашку»)</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p><strong>1. Убрать «героизм».</strong> Каждый раз, когда хочется «сейчас я быстро сделаю» — стоп. Спроси: «Это моя задача как управленца или нет?» Если нет — передай.</p>
+          <p><strong>2. Ограничить себя.</strong> Прямо правило: не больше 2 внеплановых задач в день. Всё остальное — в очередь или не твоё. Это не жестокость к себе — это защита.</p>
+          <p><strong>3. Вернуть контроль над временем.</strong> У тебя сейчас тебя дёргают, ты реагируешь. Нужно блоки времени: урок, подготовка, управление. И в это время тебя НЕ трогают. Это управленческая дисциплина.</p>
+          <p><strong>4. Перестать быть «эмоциональной скорой помощью».</strong> Ты успокаиваешь, вытаскиваешь, поддерживаешь — это жрёт кучу энергии. Нужно не решать за людей, а направлять их решать самим.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon blue"><i class="fas fa-seedling"></i></div>
+        <span>Что изменится, когда ты перейдёшь</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p><strong>Сначала будет ощущение:</strong> «всё разваливается», «они не тянут», «я хуже управляю».</p>
+          <div class="highlight-box red">
+            Это ложное ощущение. На самом деле происходит: система перестаёт быть искусственно поддерживаемой тобой.
+          </div>
+          <p><strong>Потом появится:</strong></p>
+          <ul class="check-list">
+            <li>Ответственность у людей</li>
+            <li>Предсказуемость процессов</li>
+            <li>Меньше хаоса</li>
+            <li>Меньше твоего участия</li>
+            <li>Больше стабильности</li>
+          </ul>
+          <div class="highlight-box green">
+            <strong>И главное:</strong> ты перестаёшь быть узким горлом. Система начинает дышать сама.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 11 -->
+  <section class="section" id="s11">
+    <div class="section-header">
+      <div class="section-number green">11</div>
+      <h2>Как усилить влияние</h2>
+    </div>
+    <p class="section-intro">Влияние — это не сколько ты делаешь. Влияние — это насколько без тебя всё работает.</p>
+
+    <div class="accordion open" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon red"><i class="fas fa-ban"></i></div>
+        <span>Что перестать делать СРАЗУ</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p><strong>1. Перестать спасать педагогов.</strong> «Я их заберу, им тяжело», «они не справятся» — пусть не справляются. Это зона их ответственности. Иначе они не растут, а ты выгораешь.</p>
+          <p><strong>2. Перестать закрывать чужие косяки молча.</strong> Нет списков, нет расписания, нет критериев — это НЕ «надо срочно сделать», это «у нас дырка в системе». И про дырку нужно говорить как управленец.</p>
+          <p><strong>3. Перестать быть «удобной».</strong> Ты сейчас мягкая, включённая, помогающая. Но управленец — это не «удобно». Управленец — это чётко, требовательно, по-деловому.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon green"><i class="fas fa-play"></i></div>
+        <span>Что начать делать (вот здесь рост)</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p><strong>1. Озвучивать проблемы как управленец.</strong> Не «я не успела», а «у нас нет согласованной системы оценки — из-за этого педагоги ставят хаотично». Чувствуешь разницу? Первое — жалоба. Второе — управленческое наблюдение.</p>
+          <p><strong>2. Не решать, а ставить задачи.</strong> Вместо «я сама сделаю списки» — «кто отвечает за списки? к какому времени будут готовы?»</p>
+          <p><strong>3. Фиксировать правила.</strong> Ты сама увидела: нет критериев оценивания, нет логики расписания, нет распределения. Вот это и есть твоя работа как завуча. Не делать за других, а создавать правила, по которым работают все.</p>
+          <div class="highlight-box green">
+            <strong>Пока ты добрая, включённая, спасаешь — тебя любят. Но не воспринимают как систему.</strong> Любовь и уважение как управленца — разные вещи.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <button class="accordion-trigger">
+        <div class="trigger-icon blue"><i class="fas fa-flask"></i></div>
+        <span>Эксперимент на одну неделю</span>
+        <i class="fas fa-chevron-down arrow"></i>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>Сделай одну вещь на следующей неделе. Выбери 1 процесс — например, оценивание диктантов. И сделай: чёткие критерии, объясни педагогам, зафиксируй. ВСЁ.</p>
+          <div class="highlight-box">
+            И ты увидишь: тебя начинают воспринимать как управленца. Не потому что ты стала другой — а потому что ты начала действовать на другом уровне. Один маленький, но системный шаг — и восприятие меняется.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- СЕКЦИЯ 12 -->
+  <section class="section" id="s12">
+    <div class="section-header">
+      <div class="section-number blue">12</div>
+      <h2>5 конкретных шагов на следующую неделю</h2>
+    </div>
+    <p class="section-intro">Без теории, максимум практики. Если ты сделаешь хотя бы 3 из 5 — ситуация начнёт меняться. Не мгновенно, но необратимо.</p>
+
+    <div class="steps">
+      <div class="step-item" data-step="1">
+        <div class="step-title">Зафиксировать свою роль письменно</div>
+        <div class="step-text">
+          Для себя и для директора. Чётко определить: за что отвечаешь, за что НЕ отвечаешь, где принимаешь решения, где только исполняешь.
+          <div class="mini-card">
+            «Я отвечаю за учебный процесс (уроки, методика, качество выдачи). Я не отвечаю за логистику, печать, трансфер, снабжение. Я участвую в распределении нагрузки, но не закрываю чужие провалы.»
+          </div>
+          Это не бюрократия. Это защита твоей энергии. Без этого тебя будут использовать как универсальную вставку.
+        </div>
+      </div>
+
+      <div class="step-item" data-step="2">
+        <div class="step-title">Ввести «правило одного канала решений»</div>
+        <div class="step-text">
+          Все ключевые решения фиксируются в одном месте: чат / документ / таблица. Правило: «Если нет в системе — этого не существует».
+          <div class="mini-card">
+            Больше никакой ситуации: «директор сказала одно, педагоги поняли другое, по факту делается третье». Одна точка правды.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" data-step="3">
+        <div class="step-title">Перестать быть «пожарной командой»</div>
+        <div class="step-text">
+          Заменить «вижу проблему → бегу решать» на «вижу проблему → фиксирую → назначаю ответственного».
+          <div class="mini-card" style="border-left-color: var(--g-red);">
+            Самое сложное — не бежать. Но именно здесь начинается переход. Каждый раз, когда ты останавливаешься вместо того, чтобы броситься спасать — ты растёшь.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" data-step="4">
+        <div class="step-title">Ввести ежедневный 15-минутный «контур управления»</div>
+        <div class="step-text">
+          Каждый день в одно и то же время: что сегодня должно быть сделано, кто за что отвечает, где риски. 3–5 пунктов максимум, без обсуждений, только фиксация и контроль.
+          <div class="mini-card">
+            Это резко снижает хаос и твою перегрузку. 15 минут в день заменяют 3 часа реактивного тушения пожаров.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" data-step="5">
+        <div class="step-title">Перестать «доделывать за всех»</div>
+        <div class="step-text">
+          Если человек не сделал — это фиксируется. Если не сделал второй раз — это вопрос к его роли. Ты не закрываешь чужие задачи. Никогда. Ни при каких обстоятельствах.
+          <div class="mini-card" style="border-left-color: var(--g-green);">
+            «Если я не доделаю — развалится» — это ложная ответственность. Настоящая ответственность: «Если система без меня ломается — значит, она неправильно устроена».
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="infographic-container">
+      <h4><i class="fas fa-chart-area"></i> Что изменится при внедрении этих шагов</h4>
+      <canvas id="impactChart" height="220"></canvas>
+    </div>
+
+    <div class="motivation-banner">
+      <h3>Ты очень близко к сильному скачку.</h3>
+      <p>Не к медленному ползучему росту — а к скачку. Потому что фундамент уже есть: ты сильный педагог, ты сильный оперативный лидер, ты уже влияешь. Остался один слой — системность. И он ближе, чем кажется.</p>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 13 -->
+  <section class="section" id="s13">
+    <div class="section-header">
+      <div class="section-number green">13</div>
+      <h2>Итог: развилка и выбор</h2>
+    </div>
+    <p class="section-intro">Ты сейчас на развилке. И оба пути — реальные. Но ведут они в совершенно разные места.</p>
+
+    <div class="fork">
+      <div class="fork-option bad">
+        <h4><i class="fas fa-circle-xmark" style="color: var(--g-red); margin-right: 6px;"></i>Вариант 1</h4>
+        <p>Остаться «сильным учителем + помощником». Быть удобной. Спасать. Тащить. Всем нравиться.</p>
+        <div style="margin-top: 12px;">
+          <span class="tag red">Выгорание</span>
+          <span class="tag red">Обида</span>
+          <span class="tag red">Стагнация</span>
+        </div>
+      </div>
+      <div class="fork-or">ИЛИ</div>
+      <div class="fork-option good">
+        <h4><i class="fas fa-circle-check" style="color: var(--g-green); margin-right: 6px;"></i>Вариант 2</h4>
+        <p>Стать человеком, который выстраивает процессы, держит структуру, влияет на систему. Требовать. Не всем нравиться.</p>
+        <div style="margin-top: 12px;">
+          <span class="tag green">Рост</span>
+          <span class="tag green">Влияние</span>
+          <span class="tag green">Управление</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-blue" style="margin-top: 20px;">
+      <h3><i class="fas fa-tag" style="color: var(--g-blue); margin-right: 8px;"></i>Цена перехода</h3>
+      <ul class="cross-list">
+        <li>Перестать всем нравиться</li>
+        <li>Перестать всё тащить</li>
+        <li>Начать требовать</li>
+      </ul>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--g-gray);">
+        Это страшно. Это непривычно. Это будет вызывать сопротивление — и чужое, и своё. Но именно через это проходит каждый человек, который из « хорошего специалиста» превращается в « настоящего лидера».
+      </p>
+    </div>
+
+    <div class="formula-box" style="margin-top: 24px;">
+      <div class="formula-label">Последняя формула</div>
+      <div class="formula-text">
+        «Я не делаю систему сильнее.<br>
+        Я делаю так, чтобы она работала <span class="accent">без меня</span>.»
+      </div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="section" id="final">
+    <div class="final-section">
+      <h2>Ты на правильном пути</h2>
+      <p>То, что тебе сейчас больно и страшно — это не признак ошибки. Это признак роста. Мышца болит, когда растёт. Система болит, когда трансформируется. Ты — в трансформации.</p>
+      <p>Закрой эту шпаргалку. Выдохни. И завтра утром выбери один шаг — любой из пяти. Просто один. И сделай его. Не идеально, не идеально — просто сделай. Это всё, что нужно для начала.</p>
+      <div style="margin-top: 24px;">
+        <span class="tag blue"><i class="fas fa-star"></i> Ты сильнее, чем думаешь</span>
+        <span class="tag green"><i class="fas fa-seedling"></i> Рост идёт</span>
+        <span class="tag yellow"><i class="fas fa-sun"></i> Это временно</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- Тост -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // === ПРОГРЕСС-БАР ===
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+  });
+
+  // === САЙДБАР НА МОБИЛКЕ ===
+  const hamburger = document.getElementById('hamburger');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  hamburger.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  });
+
+  // Закрытие сайдбара при клике на ссылку (мобильные)
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (window.innerWidth <= 1024) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+      }
+    });
+  });
+
+  // === АКТИВНАЯ СЕКЦИЯ В НАВИГАЦИИ ===
+  const sections = document.querySelectorAll('.section, .final-section');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  function updateActiveNav() {
+    let current = '';
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 150) {
+        current = section.id;
+      }
+    });
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      if (item.getAttribute('href') === '#' + current) {
+        item.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav);
+
+  // === АНИМАЦИЯ ПОЯВЛЕНИЯ СЕКЦИЙ ===
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+  // === АККОРДЕОН ===
+  document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const accordion = trigger.parentElement;
+      // Закрываем другие в той же секции
+      const siblings = accordion.parentElement.querySelectorAll('.accordion');
+      siblings.forEach(s => {
+        if (s !== accordion) s.classList.remove('open');
+      });
+      accordion.classList.toggle('open');
+    });
+  });
+
+  // === ТОСТ ===
+  function showToast(text) {
+    const toast = document.getElementById('toast');
+    toast.innerHTML = '<i class="fas fa-sparkles" style="color: var(--g-yellow);"></i> ' + text;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // === СЧЁТЧИКИ В ГЕРОЕ ===
+  function animateCounter(el, target, duration) {
+    let start = 0;
+    const step = target / (duration / 16);
+    function tick() {
+      start += step;
+      if (start >= target) {
+        el.textContent = target;
+        return;
+      }
+      el.textContent = Math.floor(start);
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  setTimeout(() => {
+    animateCounter(document.getElementById('statSections'), 13, 1200);
+    animateCounter(document.getElementById('statSteps'), 5, 1000);
+    animateCounter(document.getElementById('statInsights'), 8, 1100);
+  }, 400);
+
+  // === ЦИТАТЫ В САЙДБАРЕ ===
+  const quotes = [
+    'Ты не провалилась. Ты упёрлась в потолок следующего уровня.',
+    'Мышца болит, когда растёт. Ты — растёшь.',
+    'Система держится на тебе — но ты не управляешь системой.',
+    'Раньше ты = двигатель. Теперь ты = архитектор.',
+    'Перестать всем нравиться — часть перехода.',
+    'Влияние = насколько без тебя всё работает.',
+    'Ты близко к скачку. Не к ползучему росту — к скачку.',
+    'Не «как стать сильнее», а «как перестать быть узким горлом».'
+  ];
+  let quoteIndex = 0;
+  const sidebarQuote = document.getElementById('sidebarQuote');
+  setInterval(() => {
+    quoteIndex = (quoteIndex + 1) % quotes.length;
+    sidebarQuote.style.opacity = 0;
+    setTimeout(() => {
+      sidebarQuote.textContent = quotes[quoteIndex];
+      sidebarQuote.style.opacity = 1;
+    }, 300);
+  }, 6000);
+  sidebarQuote.style.transition = 'opacity 0.3s ease';
+
+  // === ГРАФИКИ ===
+
+  // Утилита для рисования скруглённых прямоугольников
+  function roundRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // График 1: Три удара (горизонтальные бары)
+  function drawStressChart() {
+    const canvas = document.getElementById('stressChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 220 * dpr;
+    ctx.scale(dpr, dpr);
+    const W = rect.width;
+    const H = 220;
+
+    const data = [
+      { label: 'Потеря свободы', value: 85, color: '#ea4335', bg: '#fce8e6' },
+      { label: 'Контроль без системы', value: 92, color: '#fbbc04', bg: '#fef7e0' },
+      { label: 'Новый уровень нагрузки', value: 78, color: '#1a73e8', bg: '#e8f0fe' }
+    ];
+
+    const barH = 36;
+    const gap = 20;
+    const labelW = 160;
+    const barArea = W - labelW - 60;
+    const startY = (H - (data.length * barH + (data.length - 1) * gap)) / 2;
+
+    data.forEach((d, i) => {
+      const y = startY + i * (barH + gap);
+
+      // Фон бара
+      ctx.fillStyle = d.bg;
+      roundRect(ctx, labelW, y, barArea, barH, 8);
+      ctx.fill();
+
+      // Заполнение
+      const fillW = (d.value / 100) * barArea;
+      ctx.fillStyle = d.color;
+      roundRect(ctx, labelW, y, Math.max(fillW, 8), barH, 8);
+      ctx.fill();
+
+      // Лейбл
+      ctx.fillStyle = '#202124';
+      ctx.font = '600 13px Noto Sans';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(d.label, labelW - 14, y + barH / 2);
+
+      // Значение
+      ctx.fillStyle = d.color;
+      ctx.font = '800 14px Noto Sans';
+      ctx.textAlign = 'left';
+      ctx.fillText(d.value + '%', labelW + barArea + 10, y + barH / 2);
+    });
+  }
+
+  // График 2: Роли (радар)
+  function drawRoleChart() {
+    const canvas = document.getElementById('roleChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 260 * dpr;
+    ctx.scale(dpr, dpr);
+    const W = rect.width;
+    const H = 260;
+    const cx = W / 2;
+    const cy = H / 2 + 5;
+    const R = Math.min(W, H) / 2 - 40;
+
+    const labels = ['Предметник', 'Завуч', 'Лидер', 'Контролёр', 'Спасатель', 'Архитектор'];
+    const n = labels.length;
+    const angleStep = (Math.PI * 2) / n;
+
+    const data1 = [92, 35, 88, 50, 95, 20]; // Сейчас
+    const data2 = [85, 78, 70, 75, 40, 82];  // Цель
+
+    // Сетка
+    for (let ring = 1; ring <= 5; ring++) {
+      const r = (ring / 5) * R;
+      ctx.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const a = -Math.PI / 2 + i * angleStep;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = ring === 5 ? '#d0d4d8' : '#e8eaed';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Оси
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + i * angleStep;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+      ctx.strokeStyle = '#e0e0e0';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Данные 1 (сейчас)
+    ctx.beginPath();
+    data1.forEach((v, i) => {
+      const a = -Math.PI / 2 + i * angleStep;
+      const r = (v / 100) * R;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(234, 67, 53, 0.15)';
+    ctx.fill();
+    ctx.strokeStyle = '#ea4335';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Данные 2 (цель)
+    ctx.beginPath();
+    data2.forEach((v, i) => {
+      const a = -Math.PI / 2 + i * angleStep;
+      const r = (v / 100) * R;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(52, 168, 83, 0.12)';
+    ctx.fill();
+    ctx.strokeStyle = '#34a853';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Точки и лейблы
+    labels.forEach((label, i) => {
+      const a = -Math.PI / 2 + i * angleStep;
+      const lx = cx + Math.cos(a) * (R + 24);
+      const ly = cy + Math.sin(a) * (R + 24);
+      ctx.fillStyle = '#5f6368';
+      ctx.font = '500 12px Noto Sans';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, lx, ly);
+
+      // Точка данных 1
+      const r1 = (data1[i] / 100) * R;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#ea4335';
+      ctx.fill();
+    });
+
+    // Легенда
+    const legY = H - 12;
+    ctx.fillStyle = '#ea4335';
+    ctx.fillRect(W / 2 - 120, legY - 5, 12, 12);
+    ctx.fillStyle = '#5f6368';
+    ctx.font = '400 11px Noto Sans';
+    ctx.textAlign = 'left';
+    ctx.fillText('Сейчас', W / 2 - 104, legY + 2);
+
+    ctx.strokeStyle = '#34a853';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 2]);
+    ctx.beginPath();
+    ctx.moveTo(W / 2 + 20, legY + 1);
+    ctx.lineTo(W / 2 + 32, legY + 1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#34a853';
+    ctx.beginPath();
+    ctx.arc(W / 2 + 26, legY + 1, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#5f6368';
+    ctx.fillText('Цель', W / 2 + 38, legY + 2);
+  }
+
+  // График 3: Компетенции (горизонтальные бары)
+  function drawCompetenceChart() {
+    const canvas = document.getElementById('competenceChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 280 * dpr;
+    ctx.scale(dpr, dpr);
+    const W = rect.width;
+    const H = 280;
+
+    const data = [
+      { label: 'Преподавание', value: 92, color: '#34a853', bg: '#e6f4ea' },
+      { label: 'Оперативное лидерство', value: 88, color: '#1a73e8', bg: '#e8f0fe' },
+      { label: 'Эмпатия и поддержка', value: 95, color: '#1a73e8', bg: '#e8f0fe' },
+      { label: 'Контроль и координация', value: 50, color: '#fbbc04', bg: '#fef7e0' },
+      { label: 'Системное управление', value: 20, color: '#ea4335', bg: '#fce8e6' },
+      { label: 'Делегирование', value: 15, color: '#ea4335', bg: '#fce8e6' }
+    ];
+
+    const barH = 28;
+    const gap = 16;
+    const labelW = 170;
+    const barArea = W - labelW - 55;
+    const startY = (H - (data.length * barH + (data.length - 1) * gap)) / 2;
+
+    data.forEach((d, i) => {
+      const y = startY + i * (barH + gap);
+
+      ctx.fillStyle = d.bg;
+      roundRect(ctx, labelW, y, barArea, barH, 6);
+      ctx.fill();
+
+      const fillW = (d.value / 100) * barArea;
+      ctx.fillStyle = d.color;
+      roundRect(ctx, labelW, y, Math.max(fillW, 6), barH, 6);
+      ctx.fill();
+
+      ctx.fillStyle = '#202124';
+      ctx.font = '500 12.5px Noto Sans';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(d.label, labelW - 12, y + barH / 2);
+
+      ctx.fillStyle = d.color;
+      ctx.font = '700 12px Noto Sans';
+      ctx.textAlign = 'left';
+      ctx.fillText(d.value + '%', labelW + barArea + 8, y + barH / 2);
+    });
+  }
+
+  // График 4: Время (донат)
+  function drawTimeChart() {
+    const canvas = document.getElementById('timeChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 260 * dpr;
+    ctx.scale(dpr, dpr);
+    const W = rect.width;
+    const H = 260;
+
+    const cx = W / 3;
+    const cy = H / 2;
+    const R = Math.min(W / 3, H / 2) - 20;
+
+    // Сейчас
+    const nowData = [
+      { label: 'Делать / спасать', value: 70, color: '#ea4335' },
+      { label: 'Контролировать', value: 20, color: '#fbbc04' },
+      { label: 'Управлять', value: 10, color: '#34a853' }
+    ];
+
+    // Цель
+    const goalData = [
+      { label: 'Делать', value: 40, color: '#ea4335' },
+      { label: 'Контролировать', value: 25, color: '#fbbc04' },
+      { label: 'Управлять', value: 35, color: '#34a853' }
+    ];
+
+    function drawDonut(ox, oy, r, data, title) {
+      let total = 0;
+      data.forEach(d => total += d.value);
+      let startAngle = -Math.PI / 2;
+
+      data.forEach(d => {
+        const sweep = (d.value / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.arc(ox, oy, r, startAngle, startAngle + sweep);
+        ctx.closePath();
+        ctx.fillStyle = d.color;
+        ctx.fill();
+
+        // Сегмент-разделитель
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.arc(ox, oy, r, startAngle, startAngle + sweep);
+        ctx.closePath();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        startAngle += sweep;
+      });
+
+      // Вырез в центре (пончик)
+      ctx.beginPath();
+      ctx.arc(ox, oy, r * 0.55, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      // Текст в центре
+      ctx.fillStyle = '#202124';
+      ctx.font = '700 11px Noto Sans';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(title, ox, oy);
+
+      // Заголовок сверху
+      ctx.fillStyle = '#202124';
+      ctx.font = '700 13px Noto Sans';
+      ctx.fillText(title, ox, oy - r - 12);
+    }
+
+    drawDonut(cx, cy, R, nowData, 'СЕЙЧАС');
+
+    const cx2 = W * 2 / 3;
+    drawDonut(cx2, cy, R, goalData, 'ЦЕЛЬ');
+
+    // Легенда внизу
+    const legY = H - 16;
+    const legItems = [
+      { label: 'Делать / спасать', color: '#ea4335' },
+      { label: 'Контролировать', color: '#fbbc04' },
+      { label: 'Управлять', color: '#34a853' }
+    ];
+    const legStartX = W / 2 - 180;
+    legItems.forEach((item, i) => {
+      const x = legStartX + i * 130;
+      ctx.fillStyle = item.color;
+      roundRect(ctx, x, legY - 6, 14, 14, 3);
+      ctx.fill();
+      ctx.fillStyle = '#5f6368';
+      ctx.font = '400 11px Noto Sans';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(item.label, x + 20, legY + 1);
+    });
+
+    // Стрелка между донатами
+    const arrowX = (cx + R + 10 + cx2 - R - 10) / 2;
+    ctx.fillStyle = '#1a73e8';
+    ctx.font = '400 22px Noto Sans';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('\u2192', arrowX, cy);
+  }
+
+  // График 5: Влияние шагов
+  function drawImpactChart() {
+    const canvas = document.getElementById('impactChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 220 * dpr;
+    ctx.scale(dpr, dpr);
+    const W = rect.width;
+    const H = 220;
+
+    const data = [
+      { label: 'Снижение хаоса', before: 85, after: 35, color: '#1a73e8' },
+      { label: 'Твоя перегрузка', before: 90, after: 45, color: '#ea4335' },
+      { label: 'Ответственность команды', before: 20, after: 70, color: '#34a853' },
+      { label: 'Предсказуемость', before: 15, after: 65, color: '#fbbc04' }
+    ];
+
+    const barH = 24;
+    const groupGap = 28;
+    const labelW = 160;
+    const barArea = W - labelW - 80;
+    const startY = (H - (data.length * (barH * 2 + 4) + (data.length - 1) * (groupGap - barH * 2 - 4))) / 2;
+
+    data.forEach((d, i) => {
+      const groupY = startY + i * (barH * 2 + 4 + groupGap - barH * 2 - 4);
+
+      // «До»
+      const w1 = (d.before / 100) * barArea;
+      ctx.fillStyle = '#e8eaed';
+      roundRect(ctx, labelW, groupY, barArea, barH, 4);
+      ctx.fill();
+      ctx.fillStyle = '#bdc1c6';
+      roundRect(ctx, labelW, groupY, Math.max(w1, 4), barH, 4);
+      ctx.fill();
+
+      // «После»
+      const w2 = (d.after / 100) * barArea;
+      ctx.fillStyle = d.color + '20';
+      roundRect(ctx, labelW, groupY + barH + 4, barArea, barH, 4);
+      ctx.fill();
+      ctx.fillStyle = d.color;
+      roundRect(ctx, labelW, groupY + barH + 4, Math.max(w2, 4), barH, 4);
+      ctx.fill();
+
+      // Лейбл
+      ctx.fillStyle = '#202124';
+      ctx.font = '500 12px Noto Sans';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(d.label, labelW - 12, groupY + barH + 2);
+
+      // Значения
+      ctx.font = '600 10px Noto Sans';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#bdc1c6';
+      ctx.fillText(d.before + '%', labelW + barArea + 6, groupY + barH / 2);
+      ctx.fillStyle = d.color;
+      ctx.fillText(d.after + '%', labelW + barArea + 6, groupY + barH + 4 + barH / 2);
+    });
+
+    // Легенда
+    ctx.fillStyle = '#bdc1c6';
+    roundRect(ctx, W - 150, 8, 12, 12, 3);
+    ctx.fill();
+    ctx.fillStyle = '#5f6368';
+    ctx.font = '400 11px Noto Sans';
+    ctx.textAlign = 'left';
+    ctx.fillText('До', W - 134, 15);
+
+    ctx.fillStyle = '#1a73e8';
+    roundRect(ctx, W - 90, 8, 12, 12, 3);
+    ctx.fill();
+    ctx.fillStyle = '#5f6368';
+    ctx.fillText('После', W - 74, 15);
+  }
+
+  // Рисуем все графики
+  function drawAll() {
+    drawStressChart();
+    drawRoleChart();
+    drawCompetenceChart();
+    drawTimeChart();
+    drawImpactChart();
+  }
+
+  drawAll();
+  window.addEventListener('resize', drawAll);
+
+  // Приветственный тост
+  setTimeout(() => showToast('Эта шпаргалка — для тебя. Ты справишься.'), 1500);
+</script>
+
+</body>
+</html>
